@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mood Background Changer – Music Fixed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        transition: background 0.6s ease-in-out;
+        padding: 20px;
+        color: white;
+        background: #1e1e1e;
+    }
+
+    h1 { font-size: 32px; margin-bottom: 30px; }
+
+    .mood-btn {
+        padding: 12px 24px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .mood-btn:hover { transform: scale(1.1); opacity: 0.8; }
+
+    #quote { margin-top: 30px; font-size: 24px; }
+
+    #muteBtn {
+        margin-top: 25px;
+        padding: 10px 20px;
+        font-size: 18px;
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        background: #444;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎭 Mood Background Changer</h1>
+
+<button class="mood-btn" style="background:#facc15;" onclick="playAfterInteract(); changeMood('happy')">😊 Happy</button>
+<button class="mood-btn" style="background:#60a5fa;" onclick="playAfterInteract(); changeMood('sad')">😢 Sad</button>
+<button class="mood-btn" style="background:#34d399;" onclick="playAfterInteract(); changeMood('calm')">😌 Calm</button>
+<button class="mood-btn" style="background:#ef4444;" onclick="playAfterInteract(); changeMood('angry')">😡 Angry</button>
+<button class="mood-btn" style="background:#a78bfa;" onclick="playAfterInteract(); changeMood('tired')">😴 Tired</button>
+
+<p id="quote">Choose your mood...</p>
+
+<button id="muteBtn" onclick="toggleMute()">🔇 Mute</button>
+
+<audio id="music" loop></audio>
+
+<script>
+    let audioAllowed = false;
+    let isMuted = false;
+
+    const quotes = {
+        happy: "🌞 Life is beautiful! Enjoy every moment.",
+        sad: "💙 It's okay to feel sad. Brighter days are coming.",
+        calm: "🌿 Breathe in… breathe out… you are safe.",
+        angry: "🔥 Relax. Let go of what you can't control.",
+        tired: "😴 Rest is productive. Take it slow."
+    };
+
+    const colors = {
+        happy: "#fde047",
+        sad: "#1d4ed8",
+        calm: "#059669",
+        angry: "#dc2626",
+        tired: "#4c1d95"
+    };
+
+    const musicFiles = {
+        happy: "https://www.bensound.com/bensound-music/bensound-sunny.mp3",
+        sad: "https://www.bensound.com/bensound-music/bensound-slowmotion.mp3",
+        calm: "https://www.bensound.com/bensound-music/bensound-relaxing.mp3",
+        angry: "https://www.bensound.com/bensound-music/bensound-energy.mp3",
+        tired: "https://www.bensound.com/bensound-music/bensound-dreams.mp3"
+    };
+
+    function playAfterInteract() {
+        if (!audioAllowed) {
+            audioAllowed = true;
+            document.getElementById("music").play().catch(()=>{});
+        }
+    }
+
+    function changeMood(mood) {
+        document.body.style.background = colors[mood];
+        document.getElementById("quote").innerHTML = quotes[mood];
+
+        const music = document.getElementById("music");
+        music.src = musicFiles[mood];
+
+        if (!isMuted) {
+            music.play().catch(()=>{});
+        }
+    }
+
+    function toggleMute() {
+        const music = document.getElementById("music");
+
+        if (isMuted) {
+            isMuted = false;
+            music.play().catch(()=>{});
+            muteBtn.textContent = "🔇 Mute";
+        } else {
+            isMuted = true;
+            music.pause();
+            muteBtn.textContent = "🔊 Unmute";
+        }
+    }
+</script>
+
+</body>
+</html>
